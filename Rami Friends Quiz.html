@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rami Friends</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter (SF Pro style fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ios: {
+              bg: '#000000',
+              card: '#1C1C1E',
+              cardHover: '#2C2C2E',
+              blue: '#0A84FF',
+              indigo: '#5E5CE6',
+              purple: '#BF5AF2',
+              green: '#30D158',
+              red: '#FF453A',
+              orange: '#FF9F0A',
+              gray: '#8E8E93',
+              border: 'rgba(255, 255, 255, 0.12)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Ambient iOS Dark Mode Glow */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob-1 {
+      position: absolute;
+      top: -10%;
+      left: -15%;
+      width: 65vw;
+      height: 65vw;
+      max-width: 520px;
+      max-height: 520px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(10,132,255,0.22) 0%, rgba(10,132,255,0) 70%);
+      filter: blur(40px);
+    }
+    .blob-2 {
+      position: absolute;
+      bottom: -10%;
+      right: -15%;
+      width: 70vw;
+      height: 70vw;
+      max-width: 560px;
+      max-height: 560px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(191,90,242,0.18) 0%, rgba(94,92,230,0) 70%);
+      filter: blur(50px);
+    }
+
+    /* Glassmorphism Surface */
+    .ios-glass {
+      background: rgba(28, 28, 30, 0.72);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ios-glass-light {
+      background: rgba(44, 44, 46, 0.65);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Smooth Screen Transitions */
+    .screen {
+      animation: iosFadeUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes iosFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Pressable iOS Button */
+    .ios-btn {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, opacity 0.2s ease;
+    }
+    .ios-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- Ambient Glow Background -->
+  <div class="ambient-bg">
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+  </div>
+
+  <!-- Top Navigation Bar (iOS Style) -->
+  <header class="w-full max-w-2xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between z-20">
+    <button id="brandBtn" class="flex items-center gap-2.5 ios-btn focus:outline-none">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ios-blue to-ios-purple flex items-center justify-center shadow-lg shadow-ios-blue/25">
+        <i class="fa-solid fa-user-group text-white text-sm"></i>
+      </div>
+      <span class="font-bold text-lg tracking-tight text-white">Rami Friends</span>
+    </button>
+
+    <button id="openAdminBtn" class="ios-btn px-3.5 py-1.5 rounded-full ios-glass-light text-xs font-semibold text-white/90 hover:text-white flex items-center gap-1.5">
+      <i class="fa-solid fa-shield-halved text-ios-blue"></i>
+      <span>Admin</span>
+    </button>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-6 flex flex-col justify-center">
+
+    <!-- 1. WELCOME SCREEN -->
+    <section id="welcomeScreen" class="screen w-full">
+      <div class="ios-glass rounded-[32px] p-6 sm:p-8 shadow-2xl">
+        <div class="flex flex-col items-center text-center mb-7">
+          <div class="w-20 h-20 rounded-[24px] bg-gradient-to-br from-ios-blue via-ios-indigo to-ios-purple flex items-center justify-center shadow-xl shadow-ios-indigo/30 mb-4 border border-white/20">
+            <span class="text-3xl font-extrabold text-white tracking-tighter">RF</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">Rami Friends</h1>
+          <p class="text-ios-gray text-sm sm:text-base max-w-xs leading-relaxed">
+            Ch7al ta3refni sahbi? Jawab 3la 10 as2ila w chouf score ta3ek!
+          </p>
+        </div>
+
+        <form id="startForm" class="space-y-4">
+          <div>
+            <label for="friendNameInput" class="block text-xs font-semibold uppercase tracking-wider text-ios-gray mb-2 ml-1">
+              Ismek (Required)
+            </label>
+            <div class="relative">
+              <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-ios-gray"></i>
+              <input
+                type="text"
+                id="friendNameInput"
+                placeholder="Kteb ismek hna..."
+                autocomplete="off"
+                class="w-full bg-black/50 border border-white/15 focus:border-ios-blue rounded-2xl pl-11 pr-4 py-4 text-white placeholder-white/35 text-base font-medium outline-none transition-colors"
+              />
+            </div>
+            <p id="nameError" class="hidden text-ios-red text-xs font-medium mt-2 ml-1">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>Kteb ismek qbel ma tebda!
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="ios-btn w-full py-4 rounded-2xl bg-gradient-to-r from-ios-blue to-ios-indigo text-white font-bold text-base shadow-lg shadow-ios-blue/30 flex items-center justify-center gap-2"
+          >
+            <span>Ibda l'quiz</span>
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-ios-gray">
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-list-check text-ios-blue"></i> 10 As2ila</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-lock text-ios-purple"></i> Results f Admin</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quizScreen" class="hidden w-full">
+      <div class="ios-glass rounded-[32px] p-6 sm:p-8 shadow-2xl">
+        <!-- Progress Header -->
+        <div class="flex items-center justify-between mb-3">
+          <span id="questionCounter" class="text-xs font-bold uppercase tracking-wider text-ios-blue">
+            Sou2al 1 / 10
+          </span>
+          <span id="playerBadge" class="text-xs font-medium text-ios-gray bg-white/5 px-3 py-1 rounded-full border border-white/10">
+            <!-- Player Name -->
+          </span>
+        </div>
+
+        <!-- iOS Progress Bar -->
+        <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-7">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-ios-blue to-ios-purple rounded-full transition-all duration-300 ease-out" style="width: 10%;"></div>
+        </div>
+
+        <!-- Question Card Content -->
+        <div id="questionContainer" class="screen">
+          <h2 id="questionText" class="text-xl sm:text-2xl font-bold tracking-tight leading-snug mb-6 text-white">
+            <!-- Question text injected here -->
+          </h2>
+
+          <!-- Options List (for Q1–Q9) -->
+          <div id="optionsContainer" class="space-y-3">
+            <!-- Option buttons injected here -->
+          </div>
+
+          <!-- Open-ended Input (for Q10) -->
+          <div id="openEndedContainer" class="hidden space-y-4">
+            <textarea
+              id="crushInput"
+              rows="3"
+              placeholder="Kteb l'ijaba ta3ek hna..."
+              class="w-full bg-black/50 border border-white/15 focus:border-ios-purple rounded-2xl p-4 text-white placeholder-white/35 text-base font-medium outline-none transition-colors resize-none"
+            ></textarea>
+            <p class="text-xs text-ios-gray ml-1">
+              <i class="fa-solid fa-eye mr-1 text-ios-purple"></i>Hadi l'ijaba ma fihach ghalta/sah, Rami ychoufha f Admin.
+            </p>
+          </div>
+
+          <p id="quizError" class="hidden text-ios-red text-xs font-medium mt-3 ml-1">
+            <i class="fa-solid fa-circle-exclamation mr-1"></i>Ikhtar ijaba wla kteb chi 7aja qbel ma tkemmel!
+          </p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="mt-7 flex items-center gap-3">
+          <button
+            id="prevBtn"
+            type="button"
+            class="ios-btn px-5 py-3.5 rounded-2xl ios-glass-light text-white/80 font-semibold text-sm hidden"
+          >
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+
+          <button
+            id="nextBtn"
+            type="button"
+            class="ios-btn flex-1 py-3.5 rounded-2xl bg-ios-blue text-white font-bold text-base shadow-lg shadow-ios-blue/25 flex items-center justify-center gap-2"
+          >
+            <span id="nextBtnText">Kemmel</span>
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. RESULT SCREEN -->
+    <section id="resultScreen" class="hidden w-full">
+      <div class="ios-glass rounded-[32px] p-6 sm:p-8 shadow-2xl text-center">
+        <div id="resultIconWrap" class="w-20 h-20 mx-auto rounded-full bg-ios-blue/15 border border-ios-blue/30 flex items-center justify-center mb-4">
+          <i id="resultIcon" class="fa-solid fa-trophy text-3xl text-ios-blue"></i>
+        </div>
+
+        <p id="resultPlayerName" class="text-sm font-semibold text-ios-gray mb-1"></p>
+        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-2">
+          <span id="resultScore">0</span><span class="text-ios-gray text-2xl sm:text-3xl"> / 9</span>
+        </h2>
+
+        <p id="resultMessage" class="text-base sm:text-lg font-semibold text-white mb-2"></p>
+        <p id="saveStatusText" class="text-xs text-ios-green font-medium mb-7 flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span>Sejjelt l'ajwiba ta3ek b naja7!</span>
+        </p>
+
+        <div class="space-y-3">
+          <button
+            id="retakeBtn"
+            type="button"
+            class="ios-btn w-full py-3.5 rounded-2xl bg-ios-blue text-white font-bold text-base shadow-lg shadow-ios-blue/25"
+          >
+            <i class="fa-solid fa-rotate-right mr-2"></i>3awed l'quiz
+          </button>
+          <button
+            id="homeBtn"
+            type="button"
+            class="ios-btn w-full py-3.5 rounded-2xl ios-glass-light text-white/90 font-semibold text-base"
+          >
+            Rejja3 l'bdaya
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ADMIN PANEL SCREEN -->
+    <section id="adminScreen" class="hidden w-full">
+      <div class="ios-glass rounded-[32px] p-5 sm:p-7 shadow-2xl">
+        <!-- Admin Header -->
+        <div class="flex items-center justify-between mb-5 pb-4 border-b border-white/10">
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-ios-blue"></i>
+              <span>Admin Panel</span>
+            </h2>
+            <p id="adminCountLabel" class="text-xs text-ios-gray mt-0.5">0 submissions</p>
+          </div>
+          <button id="closeAdminBtn" class="ios-btn px-3.5 py-2 rounded-full ios-glass-light text-xs font-semibold text-white/90">
+            <i class="fa-solid fa-xmark mr-1"></i>Seker
+          </button>
+        </div>
+
+        <!-- Locked State (PIN Prompt) -->
+        <div id="adminLockView" class="py-6 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-lock text-2xl text-ios-purple"></i>
+          </div>
+          <h3 class="text-lg font-bold mb-1">Dakhlel l'code PIN</h3>
+          <p class="text-xs text-ios-gray mb-5">Had l'blasa khas b Rami bark (PIN default: <span class="text-white/80 font-mono">2011</span>)</p>
+
+          <form id="pinForm" class="max-w-xs mx-auto space-y-3">
+            <input
+              type="password"
+              id="adminPinInput"
+              inputmode="numeric"
+              placeholder="••••"
+              maxlength="12"
+              class="w-full text-center tracking-[0.4em] text-2xl bg-black/50 border border-white/15 focus:border-ios-purple rounded-2xl py-3.5 px-4 text-white outline-none"
+            />
+            <p id="pinError" class="hidden text-ios-red text-xs font-medium">
+              <i class="fa-solid fa-circle-exclamation mr-1"></i>Code ghalet! 3awed jareb.
+            </p>
+            <button
+              type="submit"
+              class="ios-btn w-full py-3.5 rounded-2xl bg-gradient-to-r from-ios-blue to-ios-purple text-white font-bold text-sm shadow-lg"
+            >
+              Fta7 Admin
+            </button>
+          </form>
+        </div>
+
+        <!-- Unlocked State (Submissions List) -->
+        <div id="adminContentView" class="hidden">
+          <div id="adminLoading" class="py-10 text-center text-ios-gray text-sm">
+            <i class="fa-solid fa-circle-notch fa-spin text-xl text-ios-blue mb-2 block"></i>
+            Ycharji l'ajwiba...
+          </div>
+
+          <div id="adminEmpty" class="hidden py-10 text-center">
+            <i class="fa-regular fa-folder-open text-3xl text-ios-gray mb-3 block"></i>
+            <p class="text-sm font-semibold text-white/80">Mazal ma kayen 7atta wa7ed jawab</p>
+            <p class="text-xs text-ios-gray mt-1">B3at l'link l s7abek w rja3 chouf hna!</p>
+          </div>
+
+          <div id="submissionsList" class="space-y-4 max-h-[65vh] overflow-y-auto pr-1">
+            <!-- Submission cards injected here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full max-w-2xl mx-auto px-4 py-4 text-center text-xs text-ios-gray/70">
+    Rami Friends &bull; Made with iOS Dark Mode
+  </footer>
+
+  <!-- Custom Delete Confirmation Modal (No browser confirm()) -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="ios-glass rounded-[28px] p-6 max-w-xs w-full text-center shadow-2xl border border-white/15">
+      <div class="w-12 h-12 mx-auto rounded-full bg-ios-red/15 flex items-center justify-center mb-3">
+        <i class="fa-solid fa-trash text-ios-red text-lg"></i>
+      </div>
+      <h3 class="text-lg font-bold mb-1">T'fasi had l'ijaba?</h3>
+      <p class="text-xs text-ios-gray mb-5">Ma taqderch trejja3ha ba3d ma t'fasiha.</p>
+      <div class="flex gap-2.5">
+        <button id="cancelDeleteBtn" class="ios-btn flex-1 py-2.5 rounded-xl ios-glass-light text-sm font-semibold">La</button>
+        <button id="confirmDeleteBtn" class="ios-btn flex-1 py-2.5 rounded-xl bg-ios-red text-white text-sm font-bold">Ih, fasi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase + App Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // --- QUIZ DATA (Algerian Darja) ---
+    const QUESTIONS = [
+      {
+        id: 1,
+        question: "Chkon el moghni li n7bo?",
+        options: ["Flenn", "Didin Canon 16", "Amir Eid", "Omar Diab"],
+        correct: "Flenn",
+        type: "choice"
+      },
+      {
+        id: 2,
+        question: "Wch y3itoli f CEM?",
+        options: ["Rami", "Fekroun", "Mohamed", "A7md"],
+        correct: "Fekroun",
+        type: "choice"
+      },
+      {
+        id: 3,
+        question: "Wch n7b n9ra f loghat?",
+        options: ["Ongli", "Chinwiya", "Russian", "Arabic"],
+        correct: "Ongli",
+        type: "choice"
+      },
+      {
+        id: 4,
+        question: "Chkon sa7bi l'antim?",
+        options: ["Didin", "Mohamed", "Abdo", "Isam"],
+        correct: "Didin",
+        type: "choice"
+      },
+      {
+        id: 5,
+        question: "Fach zayed ana?",
+        options: ["2007", "2011", "2026", "2009"],
+        correct: "2011",
+        type: "choice"
+      },
+      {
+        id: 6,
+        question: "Wsmh jeux li n7bha?",
+        options: ["The Last of Us", "GTA 6", "Red Dead", "Resident Evil"],
+        correct: "Resident Evil",
+        type: "choice"
+      },
+      {
+        id: 7,
+        question: "Wch 3ndi telephone?",
+        options: ["Samsung", "iPhone", "Condor", "Redmi"],
+        correct: "Samsung",
+        type: "choice"
+      },
+      {
+        id: 8,
+        question: "Ki nkon fargh chghol?",
+        options: ["Ntyb", "Nr9d", "Nl3b", "Nakl"],
+        correct: "Nl3b",
+        type: "choice"
+      },
+      {
+        id: 9,
+        question: "Wchmn Samsung 3ndi?",
+        options: ["S21", "M05", "S4", "S22 Ultra"],
+        correct: "S22 Ultra",
+        type: "choice"
+      },
+      {
+        id: 10,
+        question: "Wsmha l'crush?",
+        options: [],
+        correct: null,
+        type: "text"
+      }
+    ];
+
+    const ADMIN_PIN = "2011";
+
+    // --- APP STATE ---
+    let currentUser = null;
+    let db = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "rami-friends-default";
+    let unsubscribeSubmissions = null;
+    let pendingDeleteId = null;
+
+    let playerName = "";
+    let currentQuestionIndex = 0;
+    let answers = {}; // { [questionId]: value }
+    let isAdminUnlocked = false;
+
+    // --- DOM ELEMENTS ---
+    const welcomeScreen = document.getElementById("welcomeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const adminScreen = document.getElementById("adminScreen");
+
+    const brandBtn = document.getElementById("brandBtn");
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const closeAdminBtn = document.getElementById("closeAdminBtn");
+
+    const startForm = document.getElementById("startForm");
+    const friendNameInput = document.getElementById("friendNameInput");
+    const nameError = document.getElementById("nameError");
+
+    const questionCounter = document.getElementById("questionCounter");
+    const playerBadge = document.getElementById("playerBadge");
+    const progressBar = document.getElementById("progressBar");
+    const questionContainer = document.getElementById("questionContainer");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const openEndedContainer = document.getElementById("openEndedContainer");
+    const crushInput = document.getElementById("crushInput");
+    const quizError = document.getElementById("quizError");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const nextBtnText = document.getElementById("nextBtnText");
+
+    const resultPlayerName = document.getElementById("resultPlayerName");
+    const resultScore = document.getElementById("resultScore");
+    const resultMessage = document.getElementById("resultMessage");
+    const resultIcon = document.getElementById("resultIcon");
+    const resultIconWrap = document.getElementById("resultIconWrap");
+    const saveStatusText = document.getElementById("saveStatusText");
+    const retakeBtn = document.getElementById("retakeBtn");
+    const homeBtn = document.getElementById("homeBtn");
+
+    const adminLockView = document.getElementById("adminLockView");
+    const adminContentView = document.getElementById("adminContentView");
+    const pinForm = document.getElementById("pinForm");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const pinError = document.getElementById("pinError");
+    const adminLoading = document.getElementById("adminLoading");
+    const adminEmpty = document.getElementById("adminEmpty");
+    const adminCountLabel = document.getElementById("adminCountLabel");
+    const submissionsList = document.getElementById("submissionsList");
+
+    const deleteModal = document.getElementById("deleteModal");
+    const cancelDeleteBtn = document.getElementById("cancelDeleteBtn");
+    const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
+
+    // --- INITIALIZE FIREBASE ---
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          console.warn("Firebase config not found.");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
+
+    // --- NAVIGATION HELPER ---
+    function showScreen(screenEl) {
+      [welcomeScreen, quizScreen, resultScreen, adminScreen].forEach((s) => {
+        s.classList.add("hidden");
+        s.classList.remove("screen");
+      });
+      screenEl.classList.remove("hidden");
+      void screenEl.offsetWidth; // trigger reflow for animation
+      screenEl.classList.add("screen");
+    }
+
+    // --- START QUIZ ---
+    startForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = friendNameInput.value.trim();
+      if (!name) {
+        nameError.classList.remove("hidden");
+        friendNameInput.focus();
+        return;
+      }
+      nameError.classList.add("hidden");
+      playerName = name;
+      currentQuestionIndex = 0;
+      answers = {};
+      crushInput.value = "";
+      playerBadge.textContent = playerName;
+      showScreen(quizScreen);
+      renderQuestion();
+    });
+
+    friendNameInput.addEventListener("input", () => {
+      if (friendNameInput.value.trim()) nameError.classList.add("hidden");
+    });
+
+    // --- RENDER QUESTION ---
+    function renderQuestion() {
+      const q = QUESTIONS[currentQuestionIndex];
+      const total = QUESTIONS.length;
+
+      questionCounter.textContent = `Sou2al ${currentQuestionIndex + 1} / ${total}`;
+      progressBar.style.width = `${((currentQuestionIndex + 1) / total) * 100}%`;
+      questionText.textContent = q.question;
+      quizError.classList.add("hidden");
+
+      // Trigger smooth card transition
+      questionContainer.classList.remove("screen");
+      void questionContainer.offsetWidth;
+      questionContainer.classList.add("screen");
+
+      // Prev button visibility
+      if (currentQuestionIndex === 0) {
+        prevBtn.classList.add("hidden");
+      } else {
+        prevBtn.classList.remove("hidden");
+      }
+
+      // Next button label
+      nextBtnText.textContent = currentQuestionIndex === total - 1 ? "B3at l'ajwiba" : "Kemmel";
+
+      if (q.type === "choice") {
+        optionsContainer.classList.remove("hidden");
+        openEndedContainer.classList.add("hidden");
+        optionsContainer.innerHTML = "";
+
+        const selectedVal = answers[q.id] || null;
+        q.options.forEach((opt) => {
+          const isSelected = selectedVal === opt;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `ios-btn w-full text-left px-5 py-4 rounded-2xl border font-semibold text-base flex items-center justify-between transition-all ${
+            isSelected
+              ? "bg-ios-blue/25 border-ios-blue text-white shadow-md shadow-ios-blue/15"
+              : "bg-white/5 border-white/10 text-white/90 hover:bg-white/10"
+          }`;
+          btn.innerHTML = `
+            <span>${escapeHtml(opt)}</span>
+            <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+              isSelected ? "border-ios-blue bg-ios-blue" : "border-white/25"
+            }">
+              ${isSelected ? '<i class="fa-solid fa-check text-[10px] text-white"></i>' : ""}
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            answers[q.id] = opt;
+            quizError.classList.add("hidden");
+            renderQuestion();
+          });
+          optionsContainer.appendChild(btn);
+        });
+      } else {
+        optionsContainer.classList.add("hidden");
+        openEndedContainer.classList.remove("hidden");
+        crushInput.value = answers[q.id] || "";
+        crushInput.focus();
+      }
+    }
+
+    crushInput.addEventListener("input", () => {
+      const q = QUESTIONS[currentQuestionIndex];
+      answers[q.id] = crushInput.value;
+      if (crushInput.value.trim()) quizError.classList.add("hidden");
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", async () => {
+      const q = QUESTIONS[currentQuestionIndex];
+      const currentAnswer = (answers[q.id] || "").trim();
+
+      if (!currentAnswer) {
+        quizError.classList.remove("hidden");
+        return;
+      }
+
+      if (currentQuestionIndex < QUESTIONS.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        await submitQuiz();
+      }
+    });
+
+    // --- SUBMIT QUIZ & SAVE TO FIRESTORE ---
+    async function submitQuiz() {
+      let score = 0;
+      const detailedAnswers = QUESTIONS.map((q) => {
+        const chosen = (answers[q.id] || "").trim();
+        const isCorrect = q.type === "choice" ? chosen === q.correct : null;
+        if (isCorrect) score++;
+        return {
+          id: q.id,
+          question: q.question,
+          chosen,
+          correct: q.correct,
+          isCorrect,
+          type: q.type
+        };
+      });
+
+      const crushAnswer = (answers[10] || "").trim();
+      const submissionData = {
+        name: playerName,
+        score,
+        totalGradable: 9,
+        crushAnswer,
+        answers: detailedAnswers,
+        createdAt: Date.now()
+      };
+
+      // Update Result Screen UI
+      resultPlayerName.textContent = playerName;
+      resultScore.textContent = score;
+
+      if (score >= 8) {
+        resultMessage.textContent = "Nta sahbi l'antim! Ta3refni bzaf 🔥";
+        resultIcon.className = "fa-solid fa-crown text-3xl text-ios-orange";
+        resultIconWrap.className = "w-20 h-20 mx-auto rounded-full bg-ios-orange/15 border border-ios-orange/30 flex items-center justify-center mb-4";
+      } else if (score >= 5) {
+        resultMessage.textContent = "Mli7! Ta3refni chwiya, zid chouf Admin 😊";
+        resultIcon.className = "fa-solid fa-trophy text-3xl text-ios-blue";
+        resultIconWrap.className = "w-20 h-20 mx-auto rounded-full bg-ios-blue/15 border border-ios-blue/30 flex items-center justify-center mb-4";
+      } else {
+        resultMessage.textContent = "A3refni kther sahbi! 😅";
+        resultIcon.className = "fa-solid fa-face-laugh-wink text-3xl text-ios-purple";
+        resultIconWrap.className = "w-20 h-20 mx-auto rounded-full bg-ios-purple/15 border border-ios-purple/30 flex items-center justify-center mb-4";
+      }
+
+      saveStatusText.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i><span>Ysejjel f l'ajwiba...</span>`;
+      saveStatusText.className = "text-xs text-ios-gray font-medium mb-7 flex items-center justify-center gap-1.5";
+      showScreen(resultScreen);
+
+      // Save to Firestore
+      try {
+        if (!db || !currentUser) {
+          throw new Error("Database not connected");
+        }
+        const colRef = collection(db, "artifacts", appId, "public", "data", "rami_friends_submissions");
+        await addDoc(colRef, submissionData);
+        saveStatusText.innerHTML = `<i class="fa-solid fa-cloud-check"></i><span>Sejjelt l'ajwiba ta3ek b naja7!</span>`;
+        saveStatusText.className = "text-xs text-ios-green font-medium mb-7 flex items-center justify-center gap-1.5";
+      } catch (err) {
+        console.error("Save error:", err);
+        saveStatusText.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Ma qdertch nsejjel (check internet).</span>`;
+        saveStatusText.className = "text-xs text-ios-red font-medium mb-7 flex items-center justify-center gap-1.5";
+      }
+    }
+
+    retakeBtn.addEventListener("click", () => {
+      currentQuestionIndex = 0;
+      answers = {};
+      crushInput.value = "";
+      showScreen(quizScreen);
+      renderQuestion();
+    });
+
+    homeBtn.addEventListener("click", () => showScreen(welcomeScreen));
+    brandBtn.addEventListener("click", () => showScreen(welcomeScreen));
+
+    // --- ADMIN PANEL ---
+    openAdminBtn.addEventListener("click", () => {
+      showScreen(adminScreen);
+      if (isAdminUnlocked) {
+        adminLockView.classList.add("hidden");
+        adminContentView.classList.remove("hidden");
+        listenToSubmissions();
+      } else {
+        adminLockView.classList.remove("hidden");
+        adminContentView.classList.add("hidden");
+        adminPinInput.value = "";
+        pinError.classList.add("hidden");
+      }
+    });
+
+    closeAdminBtn.addEventListener("click", () => {
+      showScreen(welcomeScreen);
+    });
+
+    pinForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (adminPinInput.value.trim() === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        pinError.classList.add("hidden");
+        adminLockView.classList.add("hidden");
+        adminContentView.classList.remove("hidden");
+        listenToSubmissions();
+      } else {
+        pinError.classList.remove("hidden");
+        adminPinInput.value = "";
+        adminPinInput.focus();
+      }
+    });
+
+    function listenToSubmissions() {
+      if (unsubscribeSubmissions) return;
+      if (!db || !currentUser) {
+        adminLoading.classList.add("hidden");
+        adminEmpty.classList.remove("hidden");
+        return;
+      }
+
+      adminLoading.classList.remove("hidden");
+      adminEmpty.classList.add("hidden");
+
+      const colRef = collection(db, "artifacts", appId, "public", "data", "rami_friends_submissions");
+      unsubscribeSubmissions = onSnapshot(
+        colRef,
+        (snapshot) => {
+          adminLoading.classList.add("hidden");
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+
+          // Sort newest first in JS memory (no compound query required)
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+          adminCountLabel.textContent = `${items.length} submission${items.length === 1 ? "" : "s"}`;
+
+          if (items.length === 0) {
+            adminEmpty.classList.remove("hidden");
+            submissionsList.innerHTML = "";
+            return;
+          }
+
+          adminEmpty.classList.add("hidden");
+          renderSubmissions(items);
+        },
+        (error) => {
+          console.error("Firestore listen error:", error);
+          adminLoading.classList.add("hidden");
+          submissionsList.innerHTML = `<p class="text-center text-ios-red text-xs py-6">Sar mouchkil f tahmil l'ajwiba.</p>`;
+        }
+      );
+    }
+
+    function renderSubmissions(items) {
+      submissionsList.innerHTML = "";
+      items.forEach((item) => {
+        const dateStr = item.createdAt
+          ? new Date(item.createdAt).toLocaleString("en-GB", {
+              day: "2-digit",
+              month: "short",
+              hour: "2-digit",
+              minute: "2-digit"
+            })
+          : "Unknown date";
+
+        const allAnswers = Array.isArray(item.answers) ? item.answers : [];
+        const wrongAnswers = allAnswers.filter((a) => a.type === "choice" && !a.isCorrect);
+
+        const scoreColor =
+          item.score >= 8 ? "text-ios-green bg-ios-green/15 border-ios-green/30"
+          : item.score >= 5 ? "text-ios-blue bg-ios-blue/15 border-ios-blue/30"
+          : "text-ios-red bg-ios-red/15 border-ios-red/30";
+
+        const card = document.createElement("div");
+        card.className = "rounded-[24px] bg-white/[0.04] border border-white/10 p-4 sm:p-5 transition-all";
+
+        const wrongHtml =
+          wrongAnswers.length === 0
+            ? `<p class="text-xs text-ios-green font-medium py-1"><i class="fa-solid fa-check-double mr-1"></i>Ma ghlatch f 7atta sou2al! 🔥</p>`
+            : wrongAnswers
+                .map(
+                  (w) => `
+                <div class="rounded-xl bg-black/40 border border-white/5 p-3 text-xs space-y-1">
+                  <p class="font-semibold text-white/90">${escapeHtml(w.question)}</p>
+                  <div class="flex flex-wrap gap-2 pt-0.5">
+                    <span class="px-2 py-0.5 rounded-md bg-ios-red/15 text-ios-red font-medium">
+                      <i class="fa-solid fa-xmark mr-1"></i>Kteb: ${escapeHtml(w.chosen)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md bg-ios-green/15 text-ios-green font-medium">
+                      <i class="fa-solid fa-check mr-1"></i>Sah: ${escapeHtml(w.correct)}
+                    </span>
+                  </div>
+                </div>
+              `
+                )
+                .join("");
+
+        const fullBreakdownHtml = allAnswers
+          .map((a) => {
+            if (a.type === "text") {
+              return `
+                <div class="flex items-start justify-between gap-3 py-2 border-b border-white/5 last:border-0 text-xs">
+                  <span class="text-white/75 font-medium">${a.id}. ${escapeHtml(a.question)}</span>
+                  <span class="text-ios-purple font-semibold text-right">${escapeHtml(a.chosen || "-")}</span>
+                </div>
+              `;
+            }
+            return `
+              <div class="flex items-start justify-between gap-3 py-2 border-b border-white/5 last:border-0 text-xs">
+                <span class="text-white/75 font-medium">${a.id}. ${escapeHtml(a.question)}</span>
+                <span class="font-semibold text-right ${a.isCorrect ? "text-ios-green" : "text-ios-red"}">
+                  ${escapeHtml(a.chosen)} ${a.isCorrect ? "✓" : `✗ (${escapeHtml(a.correct)})`}
+                </span>
+              </div>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <h4 class="font-bold text-base text-white">${escapeHtml(item.name || "Unknown")}</h4>
+              <p class="text-[11px] text-ios-gray mt-0.5"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(dateStr)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full border text-xs font-extrabold ${scoreColor}">
+                ${item.score ?? 0} / 9
+              </span>
+              <button data-delete-id="${escapeHtml(item.id)}" class="ios-btn w-8 h-8 rounded-full bg-white/5 hover:bg-ios-red/20 text-ios-gray hover:text-ios-red flex items-center justify-center transition-colors" title="Delete">
+                <i class="fa-solid fa-trash text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Q10 Crush Answer Highlight -->
+          <div class="rounded-2xl bg-ios-purple/10 border border-ios-purple/25 px-3.5 py-2.5 mb-3 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-ios-purple">
+              <i class="fa-solid fa-heart mr-1"></i>Wsmha l'crush:
+            </span>
+            <span class="text-sm font-bold text-white text-right">${escapeHtml(item.crushAnswer || "-")}</span>
+          </div>
+
+          <!-- Mistakes Summary ("Fach ghlto") -->
+          <div class="space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-ios-gray">
+              Fach ghlto (${wrongAnswers.length}):
+            </p>
+            ${wrongHtml}
+          </div>
+
+          <!-- Expandable Full Breakdown -->
+          <details class="mt-3 group">
+            <summary class="cursor-pointer list-none text-xs font-semibold text-ios-blue flex items-center gap-1.5 select-none pt-1">
+              <i class="fa-solid fa-chevron-right text-[10px] transition-transform group-open:rotate-90"></i>
+              <span>Chouf kamel l'ajwiba (10/10)</span>
+            </summary>
+            <div class="mt-2.5 rounded-xl bg-black/35 border border-white/5 px-3 py-1">
+              ${fullBreakdownHtml}
+            </div>
+          </details>
+        `;
+
+        const delBtn = card.querySelector("[data-delete-id]");
+        delBtn.addEventListener("click", () => {
+          pendingDeleteId = item.id;
+          deleteModal.classList.remove("hidden");
+        });
+
+        submissionsList.appendChild(card);
+      });
+    }
+
+    // --- DELETE MODAL HANDLERS ---
+    cancelDeleteBtn.addEventListener("click", () => {
+      pendingDeleteId = null;
+      deleteModal.classList.add("hidden");
+    });
+
+    confirmDeleteBtn.addEventListener("click", async () => {
+      if (!pendingDeleteId || !db || !currentUser) return;
+      try {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "rami_friends_submissions", pendingDeleteId));
+      } catch (err) {
+        console.error("Delete error:", err);
+      } finally {
+        pendingDeleteId = null;
+        deleteModal.classList.add("hidden");
+      }
+    });
+
+    // --- ESCAPE HTML UTILITY ---
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Boot
+    window.addEventListener("DOMContentLoaded", () => {
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
